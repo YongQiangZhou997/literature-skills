@@ -271,6 +271,7 @@ def main() -> None:
     ap.add_argument("--dpi", type=int, default=300)
     ap.add_argument("--gap", type=float, default=240.0)
     ap.add_argument("--margin", type=float, default=8.0)
+    ap.add_argument("--clip", help="force crop rect x0,y0,x1,y1 in PDF points")
     ap.add_argument("--rotate", type=int, choices=[0, 90, 180, 270], default=None,
                     help="force rotation of the output image")
     ap.add_argument("--no-trim", action="store_true")
@@ -327,6 +328,9 @@ def main() -> None:
     for pno, page, kind, num, text, bbox, direction, cap_rect, block_rect in found:
         cache.setdefault(pno, graphics_rects(page, pymupdf))
         clip, method = crop_for_caption(page, cap_rect, cache[pno], pymupdf, args.gap, args.margin, direction, block_rect)
+        if args.clip:
+            x0, y0, x1, y1 = (float(v) for v in args.clip.split(","))
+            clip, method = pymupdf.Rect(x0, y0, x1, y1) & page.rect, "clip"
         rotate = args.rotate
         if rotate is None:
             rotate = 0 if abs(direction[0]) > 0.7 else (-90 if direction[1] < 0 else 90)
