@@ -1,0 +1,11 @@
+# 个人阅读笔记与论文原文不进仓库
+paper-notes/
+*.pdf
+!examples/**/*.pdf
+
+# Python
+__pycache__/
+*.pyc
+
+# 系统
+.DS_Store
