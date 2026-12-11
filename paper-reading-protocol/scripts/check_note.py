@@ -14,7 +14,7 @@ import re
 import sys
 from pathlib import Path
 
-REQUIRED_FM = ["title", "journal", "year", "type", "source_scope"]
+REQUIRED_FM = ["title", "journal", "year", "type", "source_scope", "url"]
 PLACEHOLDER_RE = re.compile(r"(TODO|TBD|待补充|待填写|XXX|\?\?\?|\{\{[^}]*\}\})")
 IMG_RE = re.compile(r"!\[[^\]]*\]\(([^)]+)\)")
 ANCHOR_RE = re.compile(r"(?:表\s*\d+|图\s*\d+|Table\s+\d+|Fig(?:ure)?\.?\s*\d+)")
@@ -105,7 +105,13 @@ def main() -> None:
     if missing:
         failures.append(f"图片文件不存在: {', '.join(missing)}")
 
+    url = fm.get("url", "")
+    if url and not url.startswith(("http://", "https://")):
+        failures.append("frontmatter 的 url 必须以 http(s) 开头")
+
     sec1 = section_blocks(text).get("1", "")
+    if "原文链接" not in sec1:
+        failures.append("第 1 节缺少「原文链接」行（DOI 或出版商 URL）")
     if "影响因子" not in sec1:
         failures.append("第 1 节缺少「影响因子」")
     if "中科院分区" not in sec1:

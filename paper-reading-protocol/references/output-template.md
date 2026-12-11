@@ -9,6 +9,7 @@ authors:
 journal: 
 year: 
 doi: 
+url: https://doi.org/{DOI}
 type: model   # model | experiment | clinical | survey | other
 source_scope: 全文（PDF N 页）
 verified_at: YYYY-MM-DD
@@ -26,6 +27,7 @@ verified_at: YYYY-MM-DD
 | 题目 | | 原文首页 |
 | 期刊 | 全称（缩写） | 原文 |
 | 年份/卷期 | | 原文 |
+| 原文链接 | [doi.org/...](https://doi.org/...) | 可点击 |
 | 影响因子 | x.x（20XX JCR，2年IF） | 检索于 YYYY-MM-DD，来源链接 |
 | 中科院分区 | 20XX 版：大类 X区（Top）；小类 Y区 | 检索于 YYYY-MM-DD，来源 |
 | 第一作者机构 | | 原文署名上标 |

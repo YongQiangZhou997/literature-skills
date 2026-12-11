@@ -34,7 +34,7 @@ paper-notes/{年份}-{第一作者姓}-{关键词}/
 └── figures/
 ```
 
-`note.md` frontmatter 至少含：`title`、`authors`、`journal`、`year`、`doi`、`type`（`model` / `experiment` / `clinical` / `survey` / `other`）、`source_scope`、`verified_at`。
+`note.md` frontmatter 至少含：`title`、`authors`、`journal`、`year`、`doi`、`url`（原文可点击链接，必须以 http(s) 开头）、`type`（`model` / `experiment` / `clinical` / `survey` / `other`）、`source_scope`、`verified_at`。
 
 ## 2. 先出地图，再逐节读
 
@@ -46,8 +46,10 @@ paper-notes/{年份}-{第一作者姓}-{关键词}/
 
 ### 3.1 题录与期刊
 
-表格化：题目 | 期刊（全称/缩写）| 年份卷期 | 影响因子（年度+口径+来源）| 中科院分区（版本+大类/小类+是否 Top）| 第一作者机构 | 通讯作者机构 | 文章类型。
+表格化：题目 | 期刊（全称/缩写）| 年份卷期 | **原文链接（DOI 或出版商 URL，可点击）** | 影响因子（年度+口径+来源）| 中科院分区（版本+大类/小类+是否 Top）| 第一作者机构 | 通讯作者机构 | 文章类型。
 流程见 [references/journal-metrics.md](references/journal-metrics.md)。查不到写「未核实（检索日期，来源）」；**禁止填记忆值**。
+
+**原文链接**：优先用 `https://doi.org/<DOI>`；预印本用 bioRxiv/arXiv 的 DOI 链接；链接必须与 frontmatter 的 `url` 一致，且能在浏览器打开。
 
 ### 3.2 摘要
 

@@ -4,6 +4,7 @@ authors: Weiming Yu, Zhuobin Chen, Yaohua Hu, Jing Qin, Le Ou-Yang
 journal: Genome Biology
 year: 2025
 doi: 10.1186/s13059-025-03860-8
+url: https://doi.org/10.1186/s13059-025-03860-8
 type: model
 source_scope: 正文全文（PDF 23 页）；补充材料 Additional file 1 未获取
 verified_at: 2026-12-11
@@ -20,6 +21,7 @@ verified_at: 2026-12-11
 | 项 | 内容 | 来源 |
 |---|---|---|
 | 题目 | Structure-enhanced graph meta learning for few-shot gene regulatory network inference | 原文 p.1 |
+| 原文链接 | [doi.org/10.1186/s13059-025-03860-8](https://doi.org/10.1186/s13059-025-03860-8) | 检索于 2026-12-11 |
 | 期刊 | Genome Biology（Genome Biol；ISSN 1474-760X；BioMed Central） | 原文 p.1；Springer 期刊页 |
 | 年份/卷期 | 2025；26:394（在线 2025-11-20；收稿 2025-06-09，接收 2025-11-03） | 原文 p.1、p.21 |
 | 影响因子 | 9.2（2025 JIF，2 年口径；5 年 JIF 13.7） | 检索于 2026-12-11，Springer 期刊页官方 Journal metrics |
