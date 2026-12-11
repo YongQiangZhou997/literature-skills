@@ -110,6 +110,12 @@ def main() -> None:
         failures.append("frontmatter 的 url 必须以 http(s) 开头")
 
     sec1 = section_blocks(text).get("1", "")
+    sec4 = section_blocks(text).get("4", "")
+    if "任务与 IO" not in sec4:
+        failures.append("第 4 节缺少「任务与 IO」一句话（做 X，输入 A，输出 C）")
+    elif "输入" not in sec4 or "输出" not in sec4:
+        failures.append("「任务与 IO」必须同时写明输入与输出")
+
     if "原文链接" not in sec1:
         failures.append("第 1 节缺少「原文链接」行（DOI 或出版商 URL）")
     if "影响因子" not in sec1:
